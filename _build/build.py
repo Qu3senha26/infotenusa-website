@@ -45,7 +45,7 @@ SERVICES = [
   lead="From a clean TV mount with hidden wires to a dedicated 5.1 or 7.1 theater room. We design the system around the room, run the wiring right and make it easy to use with one remote.",
   includes=["TV wall mounting with wires hidden in the wall","Soundbars and 5.1 / 7.1 surround sound systems","Speaker wiring (14/4) and in-wall or in-ceiling speakers","Projectors and screens","Central equipment rack and network for streaming","Everything set up on one remote or app"],
   sections=[("Living rooms","A mounted TV, no visible cables and sound that fills the room, without turning the living room into a project."),
-            ("Dedicated theaters and basements","A planned room: speaker positions, wiring, rack and calibration. We documented a recent 5.1 home theater in Weston with a full technical report."),
+            ("Dedicated theaters and basements","A planned room: speaker positions, wiring, rack and calibration."),
             ("Multi-room audio","Music in the kitchen, patio and living room, controlled from your phone.")],
   brands="major TV, receiver, speaker and streaming brands",
   faq=[("Can you hide the TV wires?","Yes, in most walls we run the cables inside the wall with a proper in-wall power kit, so nothing hangs below the TV."),
