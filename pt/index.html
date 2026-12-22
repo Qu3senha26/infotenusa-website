@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://infotenusa.com/pt/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=1">
+<link rel="stylesheet" href="/site.css?v=2">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -191,10 +191,14 @@
 </fieldset>
 <fieldset data-step="3">
 <p class="stepname">Passo 3 de 3</p><h3>Como falamos com você?</h3>
+<div class="ghlwrap" hidden><iframe id="inline-not2OeEqoBPVZSLq2yqx" title="InfoTen estimate request" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="InfoTen Website Estimate" data-height="520" data-layout-iframe-id="inline-not2OeEqoBPVZSLq2yqx" data-form-id="not2OeEqoBPVZSLq2yqx" style="width:100%;height:520px;border:0" loading="lazy"></iframe>
+<a class="link wa-alt" id="qwa" href="https://wa.me/14752069136">Prefere o WhatsApp? Envie por lá</a></div>
+<div class="mine">
 <div class="two"><label class="f">Nome<input name="name" autocomplete="name" required></label><label class="f">Telefone<input name="phone" type="tel" autocomplete="tel" required></label></div>
 <label class="f">E-mail (opcional)<input name="email" type="email" autocomplete="email"></label>
 <label class="f">Algo que devemos saber?<textarea name="msg" placeholder="Exemplo: 4 câmeras externas para uma casa de dois andares"></textarea></label>
 <label class="hp" aria-hidden="true">Site da empresa<input name="company_website" tabindex="-1" autocomplete="off"></label>
+</div>
 </fieldset>
 <p class="err" id="qerr" role="alert"></p>
 <div class="nav"><button type="button" class="back hide" id="qback">← Voltar</button><button type="submit" class="btn btn-ink" id="qnext">Continuar <i>→</i></button></div>
@@ -229,8 +233,12 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 var lis=document.querySelectorAll('#sol li'),ims=document.querySelectorAll('#solimg img');
 function pick(i){lis.forEach(function(l,k){l.classList.toggle('on',k==i)});ims.forEach(function(m,k){m.classList.toggle('on',k==i)})}
 document.querySelectorAll('#sol button').forEach(function(b){b.addEventListener('click',function(){pick(+b.dataset.i)});b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)pick(+b.dataset.i)})});
+var G=document.getElementById('qf').dataset.ghl,gw=document.querySelector('.ghlwrap'),gf=document.getElementById('inline-'+G),lastQ='';
+if(G){gw.hidden=false;document.querySelector('.mine').hidden=true}
 var f=document.getElementById('qform'),steps=f.querySelectorAll('fieldset'),bars=f.querySelectorAll('.bar i'),err=document.getElementById('qerr'),back=document.getElementById('qback'),next=document.getElementById('qnext'),s=0;
-function show(n){s=n;steps.forEach(function(x,k){x.classList.toggle('on',k==n)});bars.forEach(function(x,k){x.classList.toggle('on',k<=n)});back.classList.toggle('hide',n==0);next.innerHTML=n==2?'Enviar no WhatsApp <i>→</i>':'Continuar <i>→</i>';next.className=n==2?'btn btn-wa':'btn btn-ink';err.textContent=''}
+function show(n){s=n;steps.forEach(function(x,k){x.classList.toggle('on',k==n)});bars.forEach(function(x,k){x.classList.toggle('on',k<=n)});back.classList.toggle('hide',n==0);next.innerHTML=n==2?'Enviar no WhatsApp <i>→</i>':'Continuar <i>→</i>';next.className=n==2?'btn btn-wa':'btn btn-ink';next.style.display=(G&&n==2)?'none':'';err.textContent='';if(G&&n==2)ghl()}
+function summary(){var sv=[].map.call(f.querySelectorAll('input[name=svc]:checked'),function(x){return x.value});var w=f.querySelector('input[name=when]:checked');return 'Service: '+sv.join(', ')+'\nImóvel: '+f.querySelector('input[name=type]:checked').value+(f.town.value?' em '+f.town.value:'')+'\nPrazo: '+(w?w.value:'Não sei')}
+function ghl(){var q=summary();document.getElementById('qwa').href='https://wa.me/14752069136?text='+encodeURIComponent('Hi InfoTen! I would like a free estimate.\n'+q);if(q!==lastQ){lastQ=q;gf.src='https://api.leadconnectorhq.com/widget/form/'+G+'?multi_line_2kxe='+encodeURIComponent(q+'\n')}}
 back.addEventListener('click',function(){show(s-1)});
 document.querySelectorAll('[data-svc=biz]').forEach(function(a){a.addEventListener('click',function(){f.querySelector('input[name=type][value=Empresa]').checked=true})});
 f.addEventListener('submit',function(e){e.preventDefault();

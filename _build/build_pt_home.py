@@ -24,12 +24,18 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:url" content="https://infotenusa.com/pt/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=1">
+<link rel="stylesheet" href="/site.css?v=2">
 '''
 biz_ld = re.search(r'<script type="application/ld\+json">\s*\{\s*"@context":"https://schema.org",\s*"@type":"HomeAndConstructionBusiness".*?</script>', en, re.S).group(0)
 body = en[en.index('</head>'):]
 
 T = [
+ (' data-ghl="not2OeEqoBPVZSLq2yqx"', ''),
+ ("Three quick steps and your request goes straight to our team. Prefer WhatsApp? You can send it there too.", 'Três passos rápidos. O seu pedido abre no WhatsApp, pronto para enviar à nossa equipe.'),
+ ('<p class="fine">We use your details only to reply to you.', '<p class="fine">Abre o WhatsApp com o seu pedido preenchido. Usamos os seus dados só para responder você.'),
+ ('<p class="fine">Abre o WhatsApp com o seu pedido preenchido. Usamos os seus dados só para responder você. <a class="link" href="/privacy/">Privacy policy</a>', '<p class="fine">Abre o WhatsApp com o seu pedido preenchido. Usamos os seus dados só para responder você. <a class="link" href="/privacy/" hreflang="en">Política de privacidade</a>'),
+ ('>Prefer WhatsApp? Send your request there instead<', '>Prefere o WhatsApp? Envie por lá<'),
+ ('<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>\n', ''),
  ('aria-label="InfoTen Installations home"', 'aria-label="InfoTen Installations, página inicial"'),
  ('<a class="u" href="#solutions">Solutions</a><a class="u" href="#business">Businesses</a><a class="u" href="#process">Process</a><a class="u" href="#areas">Areas</a>',
   '<a class="u" href="#solutions">Soluções</a><a class="u" href="#business">Empresas</a><a class="u" href="#process">Como funciona</a><a class="u" href="#areas">Cidades</a>'),
@@ -119,7 +125,6 @@ T = [
   '<summary>Do you speak English?</summary><p>Yes. We work in English and Portuguese. <a class="link" href="/" hreflang="en">See the site in English</a>.</p>'),
  ('<span class="label rv">Free estimate</span>', '<span class="label rv">Orçamento grátis</span>'),
  ('Tell us about <em>your project.</em>', 'Conte sobre <em>o seu projeto.</em>'),
- ('Three quick steps. Your request opens in WhatsApp, ready to send to our team.', 'Três passos rápidos. O seu pedido abre no WhatsApp, pronto para enviar à nossa equipe.'),
  ('<b>Call or text</b>', '<b>Ligue ou mande mensagem</b>'),
  ('>Message us directly<', '>Fale direto com a gente<'),
  ('<b>Based in</b>', '<b>Endereço</b>'),
@@ -148,8 +153,6 @@ T = [
  ('>Company website<input', '>Site da empresa<input'),
  ('>← Back<', '>← Voltar<'),
  ('id="qnext">Continue <i>→</i>', 'id="qnext">Continuar <i>→</i>'),
- ('Opens WhatsApp with your request filled in. We use your details only to reply to you. <a class="link" href="/privacy/">Privacy policy</a>',
-  'Abre o WhatsApp com o seu pedido preenchido. Usamos os seus dados só para responder você. <a class="link" href="/privacy/" hreflang="en">Política de privacidade</a>'),
  ('<p class="stepname">Almost done</p><h3>Press send in WhatsApp.</h3>', '<p class="stepname">Quase lá</p><h3>Aperte enviar no WhatsApp.</h3>'),
  ("<p>Your request is filled in and ready. If WhatsApp didn't open, call or text us at (475) 206-9136.</p>", '<p>O seu pedido está preenchido e pronto. Se o WhatsApp não abriu, ligue ou mande mensagem para (475) 206-9136.</p>'),
  ('Open WhatsApp again <i>→</i>', 'Abrir o WhatsApp de novo <i>→</i>'),
