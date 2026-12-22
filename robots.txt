@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://infotenusa.com/sitemap.xml
