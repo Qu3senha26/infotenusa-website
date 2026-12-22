@@ -30,12 +30,13 @@ biz_ld = re.search(r'<script type="application/ld\+json">\s*\{\s*"@context":"htt
 body = en[en.index('</head>'):]
 
 T = [
- (' data-ghl="not2OeEqoBPVZSLq2yqx"', ''),
- ("Three quick steps and your request goes straight to our team. Prefer WhatsApp? You can send it there too.", 'Três passos rápidos. O seu pedido abre no WhatsApp, pronto para enviar à nossa equipe.'),
- ('<p class="fine">We use your details only to reply to you.', '<p class="fine">Abre o WhatsApp com o seu pedido preenchido. Usamos os seus dados só para responder você.'),
- ('<p class="fine">Abre o WhatsApp com o seu pedido preenchido. Usamos os seus dados só para responder você. <a class="link" href="/privacy/">Privacy policy</a>', '<p class="fine">Abre o WhatsApp com o seu pedido preenchido. Usamos os seus dados só para responder você. <a class="link" href="/privacy/" hreflang="en">Política de privacidade</a>'),
+ ('not2OeEqoBPVZSLq2yqx', 'Ow3TLhSxl6LcEC8ONqOc'),
+ ('data-form-name="InfoTen Website Estimate"', 'data-form-name="InfoTen Orcamento Site (PT)"'),
+ ('title="InfoTen estimate request"', 'title="Pedido de orçamento InfoTen"'),
+ ("Three quick steps and your request goes straight to our team. Prefer WhatsApp? You can send it there too.", 'Três passos rápidos e o seu pedido chega direto à nossa equipe. Prefere o WhatsApp? Também pode enviar por lá.'),
+ ('<p class="fine">We use your details only to reply to you.', '<p class="fine">Usamos os seus dados só para responder você.'),
+ ('<p class="fine">Usamos os seus dados só para responder você. <a class="link" href="/privacy/">Privacy policy</a>', '<p class="fine">Usamos os seus dados só para responder você. <a class="link" href="/privacy/" hreflang="en">Política de privacidade</a>'),
  ('>Prefer WhatsApp? Send your request there instead<', '>Prefere o WhatsApp? Envie por lá<'),
- ('<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>\n', ''),
  ('aria-label="InfoTen Installations home"', 'aria-label="InfoTen Installations, página inicial"'),
  ('<a class="u" href="#solutions">Solutions</a><a class="u" href="#business">Businesses</a><a class="u" href="#process">Process</a><a class="u" href="#areas">Areas</a>',
   '<a class="u" href="#solutions">Soluções</a><a class="u" href="#business">Empresas</a><a class="u" href="#process">Como funciona</a><a class="u" href="#areas">Cidades</a>'),
@@ -174,6 +175,8 @@ T = [
  ("value=Business]", "value=Empresa]"),
  ("err.textContent='Please add your name and a 10-digit phone number.'", "err.textContent='Coloque o seu nome e um telefone com 10 dígitos.'"),
  ("'Hi InfoTen! I would like a free estimate.\\nService: '", "'Olá InfoTen! Gostaria de um orçamento grátis.\\nServiço: '"),
+ ("return 'Service: '", "return 'Serviço: '"),
+ ("'Hi InfoTen! I would like a free estimate.\\n'+q", "'Olá InfoTen! Gostaria de um orçamento grátis.\\n'+q"),
  ("'\\nProperty: '", "'\\nImóvel: '"), ("?' in '+f.town.value", "?' em '+f.town.value"),
  ("'\\nTimeline: '+(w?w.value:'Not sure')", "'\\nPrazo: '+(w?w.value:'Não sei')"),
  ("'\\nName: '", "'\\nNome: '"), ("'\\nPhone: '", "'\\nTelefone: '"), ("'\\nDetails: '", "'\\nDetalhes: '"),

@@ -153,7 +153,7 @@
 <div>
 <span class="label rv">Orçamento grátis</span>
 <h2 class="rv d1">Conte sobre <em>o seu projeto.</em></h2>
-<p class="big rv d2">Três passos rápidos. O seu pedido abre no WhatsApp, pronto para enviar à nossa equipe.</p>
+<p class="big rv d2">Três passos rápidos e o seu pedido chega direto à nossa equipe. Prefere o WhatsApp? Também pode enviar por lá.</p>
 <div class="info rv d2">
 <div><b>Ligue ou mande mensagem</b><a href="tel:+14752069136">(475) 206-9136</a></div>
 <div><b>WhatsApp</b><a href="https://wa.me/14752069136">Fale direto com a gente</a></div>
@@ -161,7 +161,7 @@
 <div><b>Idiomas</b><span>Português · English</span></div>
 </div>
 </div>
-<div class="qf rv d1" id="qf">
+<div class="qf rv d1" id="qf" data-ghl="Ow3TLhSxl6LcEC8ONqOc">
 <form id="qform" novalidate>
 <div class="bar"><i class="on"></i><i></i><i></i></div>
 <fieldset class="on" data-step="1">
@@ -191,7 +191,7 @@
 </fieldset>
 <fieldset data-step="3">
 <p class="stepname">Passo 3 de 3</p><h3>Como falamos com você?</h3>
-<div class="ghlwrap" hidden><iframe id="inline-not2OeEqoBPVZSLq2yqx" title="InfoTen estimate request" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="InfoTen Website Estimate" data-height="520" data-layout-iframe-id="inline-not2OeEqoBPVZSLq2yqx" data-form-id="not2OeEqoBPVZSLq2yqx" style="width:100%;height:520px;border:0" loading="lazy"></iframe>
+<div class="ghlwrap" hidden><iframe id="inline-Ow3TLhSxl6LcEC8ONqOc" title="Pedido de orçamento InfoTen" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="InfoTen Orcamento Site (PT)" data-height="520" data-layout-iframe-id="inline-Ow3TLhSxl6LcEC8ONqOc" data-form-id="Ow3TLhSxl6LcEC8ONqOc" style="width:100%;height:520px;border:0" loading="lazy"></iframe>
 <a class="link wa-alt" id="qwa" href="https://wa.me/14752069136">Prefere o WhatsApp? Envie por lá</a></div>
 <div class="mine">
 <div class="two"><label class="f">Nome<input name="name" autocomplete="name" required></label><label class="f">Telefone<input name="phone" type="tel" autocomplete="tel" required></label></div>
@@ -202,7 +202,7 @@
 </fieldset>
 <p class="err" id="qerr" role="alert"></p>
 <div class="nav"><button type="button" class="back hide" id="qback">← Voltar</button><button type="submit" class="btn btn-ink" id="qnext">Continuar <i>→</i></button></div>
-<p class="fine">Abre o WhatsApp com o seu pedido preenchido. Usamos os seus dados só para responder você. <a class="link" href="/privacy/" hreflang="en">Política de privacidade</a></p>
+<p class="fine">Usamos os seus dados só para responder você. <a class="link" href="/privacy/" hreflang="en">Política de privacidade</a></p>
 </form>
 <div class="done">
 <p class="stepname">Quase lá</p><h3>Aperte enviar no WhatsApp.</h3>
@@ -224,6 +224,7 @@
 </div></footer>
 <div class="mbar"><a href="tel:+14752069136">Ligar</a><a href="https://wa.me/14752069136">WhatsApp</a><a class="hl" href="#estimate">Orçamento</a></div>
 <a class="float-wa" href="https://wa.me/14752069136" aria-label="Fale com a InfoTen no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.8-.3-1.4-.5-2.5-1.1-4.1-3.6-4.2-3.8-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.6-.3h.5c.1 0 .4 0 .6.4l.8 2c.1.1.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.5.1.3.6 1 1.4 1.7 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 <script>
 (function(){
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -237,8 +238,8 @@ var G=document.getElementById('qf').dataset.ghl,gw=document.querySelector('.ghlw
 if(G){gw.hidden=false;document.querySelector('.mine').hidden=true}
 var f=document.getElementById('qform'),steps=f.querySelectorAll('fieldset'),bars=f.querySelectorAll('.bar i'),err=document.getElementById('qerr'),back=document.getElementById('qback'),next=document.getElementById('qnext'),s=0;
 function show(n){s=n;steps.forEach(function(x,k){x.classList.toggle('on',k==n)});bars.forEach(function(x,k){x.classList.toggle('on',k<=n)});back.classList.toggle('hide',n==0);next.innerHTML=n==2?'Enviar no WhatsApp <i>→</i>':'Continuar <i>→</i>';next.className=n==2?'btn btn-wa':'btn btn-ink';next.style.display=(G&&n==2)?'none':'';err.textContent='';if(G&&n==2)ghl()}
-function summary(){var sv=[].map.call(f.querySelectorAll('input[name=svc]:checked'),function(x){return x.value});var w=f.querySelector('input[name=when]:checked');return 'Service: '+sv.join(', ')+'\nImóvel: '+f.querySelector('input[name=type]:checked').value+(f.town.value?' em '+f.town.value:'')+'\nPrazo: '+(w?w.value:'Não sei')}
-function ghl(){var q=summary();document.getElementById('qwa').href='https://wa.me/14752069136?text='+encodeURIComponent('Hi InfoTen! I would like a free estimate.\n'+q);if(q!==lastQ){lastQ=q;gf.src='https://api.leadconnectorhq.com/widget/form/'+G+'?multi_line_2kxe='+encodeURIComponent(q+'\n')}}
+function summary(){var sv=[].map.call(f.querySelectorAll('input[name=svc]:checked'),function(x){return x.value});var w=f.querySelector('input[name=when]:checked');return 'Serviço: '+sv.join(', ')+'\nImóvel: '+f.querySelector('input[name=type]:checked').value+(f.town.value?' em '+f.town.value:'')+'\nPrazo: '+(w?w.value:'Não sei')}
+function ghl(){var q=summary();document.getElementById('qwa').href='https://wa.me/14752069136?text='+encodeURIComponent('Olá InfoTen! Gostaria de um orçamento grátis.\n'+q);if(q!==lastQ){lastQ=q;gf.src='https://api.leadconnectorhq.com/widget/form/'+G+'?multi_line_2kxe='+encodeURIComponent(q+'\n')}}
 back.addEventListener('click',function(){show(s-1)});
 document.querySelectorAll('[data-svc=biz]').forEach(function(a){a.addEventListener('click',function(){f.querySelector('input[name=type][value=Empresa]').checked=true})});
 f.addEventListener('submit',function(e){e.preventDefault();
