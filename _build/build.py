@@ -292,7 +292,7 @@ open(os.path.join(ROOT,"404.html"),"w").write(head("Page not found | InfoTen Ins
 # sitemap + robots
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u,p in urls) + "</urlset>\n"
 open(os.path.join(ROOT,"sitemap.xml"),"w").write(sm)
-open(os.path.join(ROOT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+open(os.path.join(ROOT,"robots.txt"),"w").write(f"User-agent: *\nDisallow: /preview/\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 import subprocess, sys
 subprocess.run([sys.executable, os.path.join(ROOT,"_build","build_pt.py")], check=True)
 print("built", len(urls), "urls")
