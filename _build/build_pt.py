@@ -26,15 +26,16 @@ def head(title,desc,path,en,ld,img):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE}/{img}"><meta property="og:url" content="{SITE}{path}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/inner.css?v=1">
 {lds}</head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 <div class="util"><div class="wrap"><span>Orçamento grátis no local · Brookfield, Danbury e oeste de CT · <b>Atendimento em português</b></span><span class="util-r"><a href="tel:{TEL}">{PHONE}</a><a href="{WA}">WhatsApp</a></span></div></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="/pt/" aria-label="InfoTen Installations, página inicial">{ICON}<span><b>INFO<span>TEN</span></b><small>INSTALLATIONS</small></span></a>
-<nav class="nav" aria-label="Principal"><a href="/pt/#services">Serviços</a><a href="/pt/#business">Empresas</a><a href="/pt/#work">Trabalhos</a><a class="lang" href="{en}" hreflang="en" lang="en">EN</a><a class="btn btn-primary" href="#contact">Orçamento grátis</a></nav>
+<nav class="nav" aria-label="Principal"><a href="/pt/#solutions">Serviços</a><a href="/pt/#business">Empresas</a><a href="/pt/#work">Trabalhos</a><a class="lang" href="{en}" hreflang="en" lang="en">EN</a><a class="btn btn-primary" href="#contact">Orçamento grátis</a></nav>
 </div></header>
 <main id="main">
 '''
@@ -43,7 +44,7 @@ def contact(svc="Câmeras de segurança",town=""):
     opts=["Câmeras de segurança","Wi-Fi / rede","Home theater / som","Casa inteligente / fechadura","Cabeamento / rack","Fibra para empresas","Outro"]
     o="".join(f'<option{" selected" if x==svc else ""}>{x}</option>' for x in opts)
     return f'''<section class="contact" id="contact"><div class="wrap">
-<div class="sec-head"><span class="kicker light">Orçamento grátis</span><h2>Conte sobre o seu projeto</h2><p>Normalmente respondemos no mesmo dia útil e marcamos uma visita grátis no local.</p></div>
+<div class="sec-head"><span class="kicker light">Orçamento grátis</span><h2>Conte sobre o seu projeto</h2><p>Conte o que você precisa e marcamos uma visita grátis no local.</p></div>
 <div class="grid">
 <form class="quote" id="quote" novalidate>
 <div class="row"><label>Nome<input name="name" autocomplete="name" required></label><label>Telefone<input name="phone" type="tel" autocomplete="tel" required></label></div>
@@ -114,7 +115,7 @@ body=f'''<section class="page-hero"><div class="wrap ph-grid"><div>{cr}<span cla
 {STEPS}
 <section><div class="wrap narrow"><div class="sec-head"><span class="kicker">Dúvidas</span><h2>Perguntas frequentes sobre câmeras</h2></div>{faqh(faq)}</div></section>
 <section class="alt"><div class="wrap two-col"><div><h2 class="h3">Cidades que atendemos</h2><ul class="linklist"><li><a href="/pt/danbury-ct/">Danbury</a></li><li><a href="/brookfield-ct/">Brookfield</a></li><li><a href="/bethel-ct/">Bethel</a></li><li><a href="/newtown-ct/">Newtown</a></li><li><a href="/new-milford-ct/">New Milford</a></li><li><a href="/ridgefield-ct/">Ridgefield</a></li></ul></div>
-<div><h2 class="h3">Outros serviços</h2><p class="muted">Wi-Fi para a casa toda, home theater, fechaduras inteligentes e cabeamento. Veja na <a href="/pt/#services">página inicial em português</a>.</p></div></div></section>
+<div><h2 class="h3">Outros serviços</h2><p class="muted">Wi-Fi para a casa toda, home theater, fechaduras inteligentes e cabeamento. Veja na <a href="/pt/#solutions">página inicial em português</a>.</p></div></div></section>
 '''
 write(p,head("Instalação de câmeras de segurança em Danbury e Brookfield, CT | InfoTen","Câmeras de segurança para casas e empresas em Brookfield, Danbury e região, com gravação e acesso pelo celular. Orçamento grátis no local, atendimento em português.",p,en,[svc,crl,faql(faq)],"img/install.jpg")+body+contact()+footer(en))
 

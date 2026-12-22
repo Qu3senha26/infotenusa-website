@@ -117,22 +117,23 @@ def head(title, desc, path, extra_ld=(), img="og-logo.png", noindex=False, pt=No
 <meta name="description" content="{e(desc)}">
 {'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{SITE}{path}">'}
 {f'<link rel="alternate" hreflang="en" href="{SITE}{path}">\n<link rel="alternate" hreflang="pt" href="{SITE}{pt}">\n' if pt else ''}<link rel="icon" href="/favicon.png">
-<meta name="theme-color" content="#062542">
+<meta name="theme-color" content="#0a1420">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE}/{img}">
 <meta property="og:url" content="{SITE}{path}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/inner.css?v=1">
 {ld}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="util"><div class="wrap"><span>Free on-site estimates · Brookfield, Danbury &amp; Western CT · <b>Falamos português</b></span><span class="util-r"><a href="tel:{TEL}">{PHONE}</a><a href="{WA}">WhatsApp</a></span></div></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="/" aria-label="InfoTen Installations home">{ICON}<span><b>INFO<span>TEN</span></b><small>INSTALLATIONS</small></span></a>
-<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#business">Businesses</a><a href="/#work">Our work</a><a href="/#areas">Service area</a><a class="lang" href="{pt or '/pt/'}" hreflang="pt" lang="pt">PT</a><a class="btn btn-primary" href="#contact">Free estimate</a></nav>
+<nav class="nav" aria-label="Main"><a href="/#solutions">Services</a><a href="/#business">Businesses</a><a href="/#work">Our work</a><a href="/#areas">Service area</a><a class="lang" href="{pt or '/pt/'}" hreflang="pt" lang="pt">PT</a><a class="btn btn-primary" href="#contact">Free estimate</a></nav>
 </div></header>
 <main id="main">
 '''
@@ -146,7 +147,7 @@ def contact(default_service="Security cameras", town=""):
     opts = ["Security cameras","Wi-Fi / networking","Home theater / AV","Smart home / smart lock","Wiring / rack","Business fiber","Something else"]
     o = "".join(f'<option{" selected" if x==default_service else ""}>{x}</option>' for x in opts)
     return f'''<section class="contact" id="contact"><div class="wrap">
-<div class="sec-head"><span class="kicker light">Free estimate</span><h2>Tell us about your project</h2><p>We usually reply the same business day and schedule a free on-site visit.</p></div>
+<div class="sec-head"><span class="kicker light">Free estimate</span><h2>Tell us about your project</h2><p>Tell us what you need and we will set up a free on-site visit.</p></div>
 <div class="grid">
 <form class="quote" id="quote" novalidate>
 <div class="row"><label>Name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label></div>
