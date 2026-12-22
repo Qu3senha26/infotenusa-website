@@ -226,3 +226,4 @@ footer .wrap{flex-wrap:wrap}
 footer .wrap>div:not(.copy){max-width:300px}
 footer .wrap.copy{display:block}
 .nav .btn{white-space:nowrap}
+.pt-note{margin:-8px 0 22px;font-size:15px}.pt-note a{color:#a9c4e4}

@@ -5,6 +5,7 @@ import json, os, html, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://infotenusa.com"
 PHONE, TEL, WA = "(475) 206-9136", "+14752069136", "https://wa.me/14752069136"
+PT_ALT = {"/security-camera-installation/":"/pt/instalacao-de-cameras-de-seguranca/","/danbury-ct/":"/pt/danbury-ct/"}
 TODAY = datetime.date.today().isoformat()
 e = html.escape
 
@@ -105,7 +106,7 @@ ICON = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r=
 BIZ = {"@type":"HomeAndConstructionBusiness","@id":SITE+"/#business","name":"InfoTen Installations","url":SITE+"/","telephone":"+1-475-206-9136",
  "address":{"@type":"PostalAddress","streetAddress":"9 Bristol Path","addressLocality":"Brookfield","addressRegion":"CT","postalCode":"06804","addressCountry":"US"},"image":SITE+"/img/install.jpg","logo":SITE+"/og-logo.png"}
 
-def head(title, desc, path, extra_ld=(), img="og-logo.png", noindex=False):
+def head(title, desc, path, extra_ld=(), img="og-logo.png", noindex=False, pt=None):
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in extra_ld)
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -115,7 +116,7 @@ def head(title, desc, path, extra_ld=(), img="og-logo.png", noindex=False):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 {'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{SITE}{path}">'}
-<link rel="icon" href="/favicon.png">
+{f'<link rel="alternate" hreflang="en" href="{SITE}{path}">\n<link rel="alternate" hreflang="pt" href="{SITE}{pt}">\n' if pt else ''}<link rel="icon" href="/favicon.png">
 <meta name="theme-color" content="#062542">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
@@ -131,7 +132,7 @@ def head(title, desc, path, extra_ld=(), img="og-logo.png", noindex=False):
 <div class="util"><div class="wrap"><span>Free on-site estimates · Brookfield, Danbury &amp; Western CT · <b>Falamos português</b></span><span class="util-r"><a href="tel:{TEL}">{PHONE}</a><a href="{WA}">WhatsApp</a></span></div></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="/" aria-label="InfoTen Installations home">{ICON}<span><b>INFO<span>TEN</span></b><small>INSTALLATIONS</small></span></a>
-<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#business">Businesses</a><a href="/#work">Our work</a><a href="/#areas">Service area</a><a class="lang" href="/pt/" hreflang="pt" lang="pt">PT</a><a class="btn btn-primary" href="#contact">Free estimate</a></nav>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#business">Businesses</a><a href="/#work">Our work</a><a href="/#areas">Service area</a><a class="lang" href="{pt or '/pt/'}" hreflang="pt" lang="pt">PT</a><a class="btn btn-primary" href="#contact">Free estimate</a></nav>
 </div></header>
 <main id="main">
 '''
@@ -191,7 +192,7 @@ def write(path, content):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w").write(content)
 
-urls = [("/", "1.0"), ("/pt/", "0.8")]
+urls = [("/", "1.0"), ("/pt/", "0.8"), ("/pt/instalacao-de-cameras-de-seguranca/", "0.8"), ("/pt/danbury-ct/", "0.8")]
 
 # service pages
 for s in SERVICES:
@@ -204,7 +205,7 @@ for s in SERVICES:
     body = f'''<section class="page-hero"><div class="wrap ph-grid">
 <div>{cr}<span class="eyebrow">Brookfield · Danbury · Western CT</span>
 <h1>{e(s["name"])} in Brookfield, Danbury &amp; Western Connecticut</h1>
-<p class="lead">{e(s["lead"])}</p>
+<p class="lead">{e(s["lead"])}</p>{('<p class="pt-note"><a href="'+PT_ALT[path]+'" hreflang="pt" lang="pt">Leia em português →</a></p>') if path in PT_ALT else ''}
 <div class="ctas"><a class="btn btn-primary btn-lg" href="#contact">Get a free on-site estimate</a><a class="btn btn-ghost btn-lg" href="tel:{TEL}">Call {PHONE}</a></div></div>
 <figure class="ph-img"><img src="/img/{s['img']}.jpg" alt="{e(s['img_alt'])}" loading="eager"></figure>
 </div></section>
@@ -219,7 +220,7 @@ for s in SERVICES:
 <section class="alt"><div class="wrap two-col"><div><h2 class="h3">Towns we serve</h2><ul class="linklist">{towns}</ul><p class="muted">Plus Sherman, New Fairfield, Redding, Weston, Wilton, Southbury and nearby towns.</p></div>
 <div><h2 class="h3">Other services</h2><ul class="linklist">{others}</ul></div></div></section>
 '''
-    write(path, head(s["title"], s["desc"], path, [svc_ld, crld, faq_ld(s["faq"])], img=f"img/{s['img']}.jpg") + body + contact({"Security cameras":"Security cameras","Wi-Fi & networking":"Wi-Fi / networking","Home theater & AV":"Home theater / AV","Smart home & locks":"Smart home / smart lock","Wiring & racks":"Wiring / rack"}[s["short"]]) + footer())
+    write(path, head(s["title"], s["desc"], path, [svc_ld, crld, faq_ld(s["faq"])], img=f"img/{s['img']}.jpg", pt=PT_ALT.get(path)) + body + contact({"Security cameras":"Security cameras","Wi-Fi & networking":"Wi-Fi / networking","Home theater & AV":"Home theater / AV","Smart home & locks":"Smart home / smart lock","Wiring & racks":"Wiring / rack"}[s["short"]]) + footer())
     urls.append((path, "0.9"))
 
 # town pages
@@ -237,7 +238,7 @@ for t in TOWNS:
     body = f'''<section class="page-hero"><div class="wrap ph-grid">
 <div>{cr}<span class="eyebrow">{e(n)}, CT · {e(t["county"])}</span>
 <h1>Security Cameras, Wi-Fi &amp; Home Theater Installation in {e(n)}, CT</h1>
-<p class="lead">{e(t["intro"])}</p>
+<p class="lead">{e(t["intro"])}</p>{('<p class="pt-note"><a href="'+PT_ALT[path]+'" hreflang="pt" lang="pt">Leia em português →</a></p>') if path in PT_ALT else ''}
 <div class="ctas"><a class="btn btn-primary btn-lg" href="#contact">Get a free on-site estimate</a><a class="btn btn-ghost btn-lg" href="tel:{TEL}">Call {PHONE}</a></div></div>
 <figure class="ph-img"><img src="/img/drill.jpg" alt="InfoTen installer drilling for an exterior camera mount" loading="eager"></figure>
 </div></section>
@@ -250,7 +251,7 @@ for t in TOWNS:
 </div></section>
 <section><div class="wrap narrow"><div class="sec-head"><span class="kicker">FAQ</span><h2>Questions from {e(n)} clients</h2></div>{faq_html(faq)}</div></section>
 '''
-    write(path, head(f"Security Cameras, Wi-Fi & Home Theater Installation in {n}, CT | InfoTen", f"Security camera, Wi-Fi, home theater and smart home installation in {n}, CT. Local Brookfield team, itemized quotes, free on-site estimate. Falamos português.", path, [ld, crld, faq_ld(faq)], img="img/drill.jpg") + body + contact(town=f"{n}") + footer())
+    write(path, head(f"Security Cameras, Wi-Fi & Home Theater Installation in {n}, CT | InfoTen", f"Security camera, Wi-Fi, home theater and smart home installation in {n}, CT. Local Brookfield team, itemized quotes, free on-site estimate. Falamos português.", path, [ld, crld, faq_ld(faq)], img="img/drill.jpg", pt=PT_ALT.get(path)) + body + contact(town=f"{n}") + footer())
     urls.append((path, "0.8"))
 
 # privacy
@@ -292,4 +293,6 @@ open(os.path.join(ROOT,"404.html"),"w").write(head("Page not found | InfoTen Ins
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u,p in urls) + "</urlset>\n"
 open(os.path.join(ROOT,"sitemap.xml"),"w").write(sm)
 open(os.path.join(ROOT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(ROOT,"_build","build_pt.py")], check=True)
 print("built", len(urls), "urls")
